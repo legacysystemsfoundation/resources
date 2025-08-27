@@ -1,0 +1,1 @@
+-- SQL placeholder for MySQL epoch checks
