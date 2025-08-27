@@ -1,0 +1,1 @@
+-- MariaDB 2038 checker placeholder

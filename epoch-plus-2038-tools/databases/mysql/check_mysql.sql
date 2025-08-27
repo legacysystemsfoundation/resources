@@ -1,0 +1,1 @@
+-- MySQL 2038 checker placeholder

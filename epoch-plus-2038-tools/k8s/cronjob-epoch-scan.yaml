@@ -1,0 +1,23 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: epoch-scan-nightly
+spec:
+  schedule: "0 2 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: scan
+            image: yourregistry/epoch-scan:latest
+            command: ["python","scanners/python/epoch_scan.py","--path","/repo","--rules","/repo/config/rules.yml","--report","/repo/out/report.json"]
+            volumeMounts:
+            - name: repo
+              mountPath: /repo
+          restartPolicy: OnFailure
+          volumes:
+          - name: repo
+            persistentVolumeClaim:
+              claimName: your-repo-pvc
